@@ -1,0 +1,27 @@
+[project]
+name = "drake-playground"
+version = "0.1.0"
+description = "Drake experiments. First experiment: SR-Inverse (Nakamura & Hanafusa 1986) on 7-DOF KUKA iiwa."
+readme = "README.md"
+requires-python = ">=3.10,<3.11"
+dependencies = [
+    "drake==1.51.1",
+    "numpy",
+    "matplotlib",
+    "scipy",
+]
+
+[project.scripts]
+sr-iiwa = "drake_playground.iiwa_sr_demo:main"
+sr-compare = "drake_playground.compare_pinv_sr:main"
+sr-sidebyside = "drake_playground.side_by_side_demo:main"
+sr-record-gif = "drake_playground.record_sidebyside_gif:main"
+
+[build-system]
+requires = ["uv_build>=0.9.4,<0.10.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.0.3",
+]
